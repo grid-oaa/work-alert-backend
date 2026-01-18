@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workalert.backend.mapper.CommentMapper">
+  <resultMap id="CommentMap" type="com.workalert.backend.domain.entity.Comment">
+    <id column="id" property="id" />
+    <result column="post_id" property="postId" />
+    <result column="user_id" property="userId" />
+    <result column="parent_id" property="parentId" />
+    <result column="content" property="content" />
+    <result column="status" property="status" />
+    <result column="reject_reason" property="rejectReason" />
+    <result column="created_at" property="createdAt" />
+    <result column="updated_at" property="updatedAt" />
+  </resultMap>
+
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO comment (post_id, user_id, parent_id, content, status, created_at, updated_at)
+    VALUES (#{postId}, #{userId}, #{parentId}, #{content}, #{status}, NOW(), NOW())
+  </insert>
+
+  <select id="selectById" resultMap="CommentMap">
+    SELECT * FROM comment WHERE id = #{id} LIMIT 1
+  </select>
+
+  <select id="listApprovedByPostId" resultMap="CommentMap">
+    SELECT * FROM comment
+    WHERE post_id = #{postId} AND status = 1
+    ORDER BY created_at ASC
+  </select>
+
+  <select id="countByPostId" resultType="int">
+    SELECT COUNT(1) FROM comment WHERE post_id = #{postId} AND status = 1
+  </select>
+
+  <select id="listByStatus" resultMap="CommentMap">
+    SELECT * FROM comment
+    <if test="status != null">
+      WHERE status = #{status}
+    </if>
+    ORDER BY created_at DESC
+    LIMIT #{size} OFFSET #{offset}
+  </select>
+
+  <select id="countByStatus" resultType="long">
+    SELECT COUNT(1) FROM comment
+    <if test="status != null">
+      WHERE status = #{status}
+    </if>
+  </select>
+
+  <update id="updateStatus">
+    UPDATE comment
+    SET status = #{status},
+        reject_reason = #{reason},
+        updated_at = NOW()
+    WHERE id = #{id}
+  </update>
+
+  <delete id="deleteByPostId">
+    DELETE FROM comment WHERE post_id = #{postId}
+  </delete>
+</mapper>

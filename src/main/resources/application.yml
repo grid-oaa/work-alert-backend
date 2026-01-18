@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  profiles:
+    active: local
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/work_alert?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+app:
+  wx:
+    appid: ${APP_WX_APPID:change-me-wx-appid}
+    secret: ${APP_WX_SECRET:change-me-wx-secret}
+    jscode2session-url: ${APP_WX_JSCODE2SESSION_URL:https://api.weixin.qq.com/sns/jscode2session}
+  jwt:
+    secret: ${APP_JWT_SECRET:change-me-please}
+    expire-hours: ${APP_JWT_EXPIRE_HOURS:168}
+  upload:
+    base-path: ${APP_UPLOAD_BASE_PATH:D:/data/work-alert/evidence}
+    base-url: ${APP_UPLOAD_BASE_URL:http://localhost:8080/static/evidence}
+  admin:
+    token: ${APP_ADMIN_TOKEN:change-me-admin-token}
+  page:
+    default-size: ${APP_PAGE_DEFAULT_SIZE:10}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workalert.backend.mapper.TagMapper">
+  <resultMap id="TagMap" type="com.workalert.backend.domain.entity.Tag">
+    <id column="id" property="id" />
+    <result column="name" property="name" />
+    <result column="status" property="status" />
+  </resultMap>
+
+  <select id="listActive" resultMap="TagMap">
+    SELECT * FROM tag WHERE status = 1 ORDER BY id ASC
+  </select>
+</mapper>

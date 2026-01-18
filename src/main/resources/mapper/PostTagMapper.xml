@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.workalert.backend.mapper.PostTagMapper">
+  <insert id="insertBatch">
+    INSERT INTO post_tag (post_id, tag_id)
+    VALUES
+    <foreach collection="tagIds" item="tagId" separator=",">
+      (#{postId}, #{tagId})
+    </foreach>
+  </insert>
+
+  <select id="listTagNamesByPostId" resultType="string">
+    SELECT t.name FROM tag t
+    INNER JOIN post_tag pt ON t.id = pt.tag_id
+    WHERE pt.post_id = #{postId}
+    ORDER BY t.id ASC
+  </select>
+
+  <delete id="deleteByPostId">
+    DELETE FROM post_tag WHERE post_id = #{postId}
+  </delete>
+</mapper>
